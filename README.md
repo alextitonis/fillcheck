@@ -2,6 +2,8 @@
 
 **What did your Solana trades really cost?**
 
+**Live: https://fillcheck.fly.dev** (try a sample, or paste any Solana wallet)
+
 Paste a Solana wallet, or connect one. Fill Check reads the wallet's recent swaps from Solana and prices each fill against the CoinGecko market price the minute before it. It shows:
 
 - **Hidden cost per fill:** what you paid minus what you got, both valued at the market. This covers price impact, pool fees, and the cut a trading bot or router takes. Network fees and tips are counted separately.

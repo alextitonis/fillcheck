@@ -5,7 +5,7 @@ Deadline: 15 Dec 2026. Listing: https://superteam.fun/earn/listing/long-tail-tra
 - [x] Superteam Earn profile: https://superteam.fun/earn/t/alextitonis
 - [x] Analyst key claimed (12-03) and saved in `.env` locally. It still needs to go into `fly secrets` on the deploy.
 - [x] Samples rebuilt with the key (12-03). Rebuild again just before submitting so 24 h moves fill in: `npm run report -- <wallet> 60 --sample <name> "<label>"`
-- [ ] Deploy (`fly apps create fillcheck --org personal`, `fly secrets set COINGECKO_API_KEY=... -a fillcheck`, `fly deploy`) and put https://fillcheck.fly.dev in the README
+- [x] Deployed 12-03: https://fillcheck.fly.dev (Fly app `fillcheck`, personal org, fra). Redeploy with `fly deploy`.
 - [x] Public GitHub repo: https://github.com/alextitonis/fillcheck
 - [ ] Add 2 to 4 screenshots to `docs/` and link them in the README
 - [ ] Demo video, 3 minutes at most (YouTube, Loom or X, viewable by link)
