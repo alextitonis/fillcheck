@@ -1,4 +1,7 @@
-# Fly.io deploy: `fly launch --no-deploy --copy-config`, then `fly secrets set COINGECKO_API_KEY=...`, then `fly deploy`.
+# Fly.io deploy. First time:
+#   fly apps create fillcheck --org personal
+#   fly secrets set COINGECKO_API_KEY=... -a fillcheck
+#   fly deploy
 app = "fillcheck"
 primary_region = "fra"
 
@@ -8,6 +11,7 @@ primary_region = "fra"
   PORT = "8080"
   COINGECKO_PLAN = "pro"
   MAX_SWAPS = "40"
+  REPORTS_PER_IP_PER_HOUR = "12"
 
 [http_service]
   internal_port = 8080
@@ -19,6 +23,13 @@ primary_region = "fra"
   [http_service.concurrency]
     type = "requests"
     soft_limit = 50
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/healthz"
+    timeout = "5s"
 
 [[vm]]
   size = "shared-cpu-1x"

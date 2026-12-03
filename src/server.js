@@ -13,6 +13,33 @@ const SAMPLES = join(ROOT, 'samples');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.ico': 'image/x-icon' };
 
 const jobs = new Map(); // id -> job
+const MAX_QUEUE = 20; // reports waiting at once
+const PER_IP_PER_HOUR = Number(process.env.REPORTS_PER_IP_PER_HOUR || 12);
+const ipHits = new Map(); // ip -> [timestamps]
+
+function clientIp(req) {
+  // Fly.io puts the visitor's address in Fly-Client-IP.
+  return String(req.headers['fly-client-ip'] || req.socket.remoteAddress || 'unknown');
+}
+
+/** True if this visitor may start another (uncached) report. */
+function allowReport(ip) {
+  const now = Date.now();
+  const hits = (ipHits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (hits.length >= PER_IP_PER_HOUR) {
+    ipHits.set(ip, hits);
+    return false;
+  }
+  hits.push(now);
+  ipHits.set(ip, hits);
+  return true;
+}
+
+function queued() {
+  let n = 0;
+  for (const j of jobs.values()) if (j.status === 'queued' || j.status === 'running') n++;
+  return n;
+}
 const REPORT_TTL_MS = 10 * 60 * 1000;
 let queue = Promise.resolve(); // one report at a time keeps us inside API rate limits
 
@@ -42,6 +69,7 @@ function startJob(address, limit) {
 setInterval(() => {
   const cutoff = Date.now() - 60 * 60 * 1000;
   for (const [id, j] of jobs) if ((j.finishedAt || j.createdAt) < cutoff) jobs.delete(id);
+  for (const [ip, hits] of ipHits) if (!hits.some((t) => t > cutoff)) ipHits.delete(ip);
 }, 10 * 60 * 1000).unref();
 
 function send(res, status, body, type = 'application/json') {
@@ -81,6 +109,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     const path = url.pathname;
 
+    if (path === '/healthz') return send(res, 200, { ok: true });
     if (path === '/api/config' && req.method === 'GET') {
       return send(res, 200, { dataSource: sourceLabel(), maxSwaps: config.maxSwaps, maxSwapsCap: config.maxSwapsCap, samples: await listSamples() });
     }
@@ -89,6 +118,12 @@ const server = createServer(async (req, res) => {
       const address = String(body.address || '').trim();
       if (!isAddress(address)) return send(res, 400, { error: 'That is not a Solana address.' });
       const limit = Math.max(5, Math.min(config.maxSwapsCap, Number(body.limit) || config.maxSwaps));
+      const existing = jobs.get(`${address}:${limit}`);
+      const reuse = existing && existing.status !== 'error' && (existing.status !== 'done' || Date.now() - existing.finishedAt < REPORT_TTL_MS);
+      if (!reuse) {
+        if (queued() >= MAX_QUEUE) return send(res, 503, { error: 'Fill Check is busy right now. Try again in a few minutes, or open a sample.' });
+        if (!allowReport(clientIp(req))) return send(res, 429, { error: 'That is the hourly limit for new reports from your connection. Try again later, or open a sample.' });
+      }
       return send(res, 202, jobView(startJob(address, limit)));
     }
     const m = path.match(/^\/api\/report\/([^/]+)$/);

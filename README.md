@@ -48,13 +48,15 @@ npm test                                               # unit tests (swap parsin
 
 ### Deploy
 
-There is a `Dockerfile` and a `fly.toml`:
+There is a `Dockerfile` and a `fly.toml` (Fly.io builds the image remotely, so you don't need Docker locally):
 
 ```bash
-fly launch --no-deploy --copy-config
-fly secrets set COINGECKO_API_KEY=...
+fly apps create fillcheck
+fly secrets set COINGECKO_API_KEY=... -a fillcheck
 fly deploy
 ```
+
+The public server allows 12 new reports per visitor per hour (`REPORTS_PER_IP_PER_HOUR`) and 20 waiting at once. Reports for the same wallet within 10 minutes come from memory, and samples don't count. `/healthz` is the health check.
 
 ## How CoinGecko API is used
 
