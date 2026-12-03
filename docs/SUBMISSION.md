@@ -8,7 +8,7 @@ Deadline: 15 Dec 2026. Listing: https://superteam.fun/earn/listing/long-tail-tra
 - [x] Deployed 12-03: https://fillcheck.fly.dev (Fly app `fillcheck`, personal org, fra). Redeploy with `fly deploy`.
 - [x] Public GitHub repo: https://github.com/alextitonis/fillcheck
 - [ ] Add 2 to 4 screenshots to `docs/` and link them in the README
-- [ ] Demo video, 3 minutes at most (YouTube, Loom or X, viewable by link)
+- [x] Demo video (2:28, unlisted on YouTube): https://youtu.be/R9xs91-pDtw
 - [ ] Post progress on X, tagging the CoinGecko API and Superteam accounts
 - [ ] Submit on the listing page: live link, repo, video
 

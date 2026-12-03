@@ -2,7 +2,7 @@
 
 **What did your Solana trades really cost?**
 
-**Live: https://fillcheck.fly.dev** (try a sample, or paste any Solana wallet)
+**Live: https://fillcheck.fly.dev** (try a sample, or paste any Solana wallet) · **Demo video (2:28): https://youtu.be/R9xs91-pDtw**
 
 Paste a Solana wallet, or connect one. Fill Check reads the wallet's recent swaps from Solana and prices each fill against the CoinGecko market price the minute before it. It shows:
 
