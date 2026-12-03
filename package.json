@@ -1,0 +1,16 @@
+{
+  "name": "fillcheck",
+  "version": "0.1.0",
+  "description": "What your Solana trades really cost: every fill checked against CoinGecko market data.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "report": "node scripts/report.js",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fill Check: what your Solana trades really cost</title>
+  <meta name="description" content="Paste a Solana wallet. Fill Check prices every swap against CoinGecko market data and shows the hidden cost, what happened next, and which tokens carry risk.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=3">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Fill Check</a>
+    <span class="data-by">Market data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a></span>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <h1>What did your Solana trades <em>really</em> cost?</h1>
+      <p class="lede">Every swap is checked against the CoinGecko market price the minute before it. You see the hidden cost of slippage, routing and bot fees, what the price did next, and which tokens you bought carry risk.</p>
+      <form id="form" class="ask" autocomplete="off">
+        <label class="sr" for="address">Solana wallet address</label>
+        <input id="address" name="address" placeholder="Paste a Solana wallet address" spellcheck="false" required>
+        <select id="limit" aria-label="How many swaps">
+          <option value="20">Last 20 swaps</option>
+          <option value="40" selected>Last 40 swaps</option>
+          <option value="100">Last 100 swaps</option>
+        </select>
+        <button type="submit" class="primary" id="go">Check fills</button>
+      </form>
+      <div class="alt">
+        <button type="button" id="connect" class="ghost">Connect a Solana wallet</button>
+        <span id="samples" class="samples"></span>
+      </div>
+      <p class="fine">Read-only. Connecting a wallet only reads its address. Nothing is signed.</p>
+    </section>
+
+    <section id="progress" class="progress" hidden>
+      <div class="bar"><span id="progress-fill"></span></div>
+      <p id="progress-text">Starting…</p>
+    </section>
+
+    <section id="error" class="error" hidden></section>
+
+    <section id="report" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <p>Prices, pool candles, token security and holder data: <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a>. Swaps: read directly from Solana. <span id="source"></span></p>
+    <p>Fill Check estimates costs from public market data. It is not financial advice.</p>
+  </footer>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <script type="module" src="/app.js?v=7"></script>
+</body>
+</html>
